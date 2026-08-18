@@ -1,0 +1,23 @@
+{
+  "name": "boersi",
+  "version": "0.1.0",
+  "description": "Strukturierte Fakten zu Aktien, ETFs und weiteren Wertpapieren aus der Boersi-Datenbank — je Firma thematisch gegliedert und immer mit Stichtag. Reine Faktenauskunft, keine Anlageberatung: keine Empfehlungen, Kauf-/Verkaufsurteile oder Kursziele (§32 KWG).",
+  "author": {
+    "name": "Boersi"
+  },
+  "homepage": "https://boersi.app/mcp-cli",
+  "repository": "https://github.com/PG-Websites/boersi-plugin-cursor",
+  "license": "MIT",
+  "logo": "assets/logo.png",
+  "keywords": [
+    "finance",
+    "stocks",
+    "equity",
+    "etf",
+    "research",
+    "dossier",
+    "mcp"
+  ],
+  "skills": "skills",
+  "mcpServers": "mcp.json"
+}
