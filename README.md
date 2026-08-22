@@ -28,14 +28,10 @@ Zugangsdaten; es verweist per URL auf den gehosteten Boersi-Server.
 
 2. **Verbinden:** Der Server steht fest auf `https://mcp.boersi.eu/mcp` und spricht
    **Streamable HTTP**. Beim ersten Tool-Aufruf startet der OAuth-Login
-   (OAuth 2.1 mit PKCE). Es gehören keine Tokens oder Zugangsdaten in dieses Repo.
+   (OAuth 2.1 mit PKCE).
 
 3. **Boersi-Konto erforderlich.** Ohne angemeldetes Konto antwortet der Server mit `401`;
    der Login-Flow führt zur Konto-Verknüpfung.
-
-Eine andere Server-Adresse (z. B. für eine eigene Instanz) trägst du in `mcp.json` unter
-`mcpServers.boersi.url` ein. In diese Datei gehört **nie** ein Token — die Anmeldung läuft
-ausschließlich über OAuth.
 
 ## Skills
 
@@ -60,8 +56,8 @@ Aufgaben-Skills bauen auf den beiden Grundlagen-Skills auf.
   Seite begrenzt und werden seitenweise durchgereicht.
 - **Keine Anlageberatung.** Empfehlungen, Kursziele und Anlageurteile werden serverseitig
   herausgefiltert (§32 KWG).
-- **Jeder Wert mit Stichtag.** Je Feld werden nur der Wert und sein Stichtag ausgeliefert.
-- **Anmeldung über OAuth 2.1** mit PKCE. Tokens hält dein Client, nicht das Plugin.
+- **Jeder Wert mit Stichtag.** Je Feld werden nur der Wert ausgeliefert.
+- **Anmeldung über OAuth 2.1** 
 - **Datenhaltung in der EU.**
 
 **Datenschutzerklärung:** https://boersi.app/rechtliches/datenschutz
