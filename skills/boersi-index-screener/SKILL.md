@@ -12,7 +12,7 @@ Screening mit Index-Bezug — mit einer Einschränkung, die du **immer** mitkomm
 `search_dossiers` filtert **ausschließlich** nach `sektor`, `land` und `min_vollstaendigkeit`.
 Es gibt **keinen** `index`-Parameter und **keine** Namenssuche. Die Index-Zugehörigkeit steht nur
 **pro Firma** als einzelnes Feld in der Stammdaten-Sektion des Dossiers — den genauen Pfad
-ermittelst du einmal über `list_sections`/`get_dossier` und verwendest ihn dann wieder.
+ermittelst du einmal über `list_sections(isin, section_id)` und verwendest ihn dann wieder.
 
 Daraus folgt: Ein Index lässt sich **nicht** abfragen, nur **firmenweise prüfen**. Behaupte
 niemals, du hättest „alle DAX-Firmen" oder „den kompletten Index" abgedeckt.
@@ -40,7 +40,7 @@ Liefert das Feld nichts, gilt die Firma als **nicht bestätigt**, nicht als Mitg
 1. **Index und Kriterium klären.** Kriterium = wonach gefiltert (Sektor, Land, Abdeckung, eine
    Kennzahl) und wonach sortiert wird.
 2. **Kandidaten beschaffen** — Weg A oder B. Bei B: `search_dossiers({ land, sektor? })`,
-   max. **25 Treffer pro Seite** (Plan `plus`: 10), weitere Seiten nur per `cursor` und nur so
+   max. **25 Treffer pro Seite** (Plan `plus`: 10, `free`: 5), weitere Seiten nur per `cursor` und nur so
    viele, wie nötig. Nennt der Nutzer Firmennamen statt ISINs, gleiche sie gegen das Feld `firma`
    in der Trefferprojektion ab — eine Namenssuche gibt es nicht.
 3. **Mitgliedschaft prüfen** (siehe Regel oben).

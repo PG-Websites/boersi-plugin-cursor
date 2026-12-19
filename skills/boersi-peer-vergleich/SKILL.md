@@ -13,7 +13,7 @@ mit Stichtag. Der Vergleich ist eine **Faktentabelle**, kein Ranking und kein Ur
 | Tool | Rolle im Vergleich |
 |------|--------------------|
 | `search_dossiers({sektor?, land?, min_vollstaendigkeit?}, cursor?)` | Peer-**Kandidaten** finden, wenn der Nutzer keine Liste vorgibt |
-| `get_dossier(isin)` | **einmal** für die Referenzfirma — liefert die exakten `field_path`s |
+| `list_sections(isin, section_id)` | **einmal** für die Referenzfirma — liefert die exakten `field_path`s der benötigten Sektion |
 | `get_field(isin, field_path)` | **das Arbeitspferd** — je Firma × je Vergleichsfeld ein Aufruf |
 | `coverage_stats(isin)` | Vergleichbarkeit einordnen, wenn die Abdeckung stark schwankt |
 
@@ -32,9 +32,9 @@ einem Aufruf. Deshalb:
    `search_dossiers({ sektor, land })` und wähle daraus eine **begründete** Auswahl.
 2. **Set klein halten.** Richtwert **≤ 8 Firmen × ≤ 5 Felder**. Der Aufwand ist das Produkt
    beider Zahlen und läuft sonst gegen das Rate-Limit (`free` 15, `plus` 60, `pro` 240 Calls/Min).
-3. **Feldpfade bestimmen.** `get_dossier` auf die erste Firma und die Pfade der gewünschten
-   Kennzahlen ablesen. Ein Pfad hat die Form `<sektion>.<feld>` und kann mehrstufig sein —
-   **nie raten**, immer aus der Dossier-Antwort übernehmen.
+3. **Feldpfade bestimmen.** `list_sections(isin, section_id)` auf die erste Firma und die Pfade der
+   gewünschten Kennzahlen ablesen. Ein Pfad hat die Form `<sektion>.<feld>` und kann mehrstufig
+   sein — **nie raten**, immer exakt aus der Antwort übernehmen.
 4. **Dimensionen wählen** — passend zur Frage, typischerweise:
 
    | Dimension | Woraus |

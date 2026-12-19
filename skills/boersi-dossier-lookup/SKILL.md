@@ -18,13 +18,13 @@ tatsächlich hat, sagt `list_sections`. Adressiert wird eine Firma immer über i
 | `get_field(isin, field_path)` | **ein einzelnes Feld** → `{wert, as_of_date}` | gezielte Einzelfrage („nur der Umsatz") — sparsamste Wahl |
 | `search_dossiers({sektor?, land?, min_vollstaendigkeit?}, cursor?, limit≤25)` | **Entdeckung** mehrerer Firmen (kleine Projektion) | ISIN unbekannt; nach Sektor/Land filtern; Kandidaten finden |
 | `coverage_stats(isin?)` | die **drei Kennzahlen** Pflicht% / Gesamt% / Register% | Datenqualität/-abdeckung einschätzen (einzeln oder aggregiert) |
-| `list_sections(isin)` | **Sektions-Katalog** (id, titel, Pflicht-Flag), ohne Werte | herausfinden, welche `field_path`-Sektionen es gibt |
+| `list_sections(isin, section_id?)` | **Sektions-Katalog** (id, titel, Pflicht-Flag); mit `section_id` alle Feldpfade dieser Sektion — nur Namen, ohne Werte | gültige `field_path`s finden, bevor du `get_field` aufrufst |
 
 ### Entscheidungsleitfaden
 
 1. **ISIN bekannt + eine konkrete Zahl gefragt?** → `get_field(isin, "<sektion>.<feld>")`.
-   **Den Pfad nie raten:** `list_sections(isin)` zeigt die vorhandenen Sektionen, ein einmaliges
-   `get_dossier(isin)` die darin enthaltenen Feldnamen. Erst dann gezielt `get_field`.
+   **Den Pfad nie raten:** `list_sections(isin)` zeigt die vorhandenen Sektionen,
+   `list_sections(isin, section_id)` die exakten Feldpfade einer Sektion. Erst dann gezielt `get_field`.
 2. **ISIN bekannt + Gesamtbild gewünscht?** → `get_dossier(isin)`.
 3. **ISIN unbekannt / mehrere Firmen?** → `search_dossiers(...)` (siehe Skill *boersi-screening*),
    dann pro Treffer gezielt `get_field`/`get_dossier`.
@@ -43,7 +43,11 @@ tatsächlich hat, sagt `list_sections`. Adressiert wird eine Firma immer über i
   ergänzen (z. B. `_mrd_eur` → „Mrd. €").
 - **Sparsam bleiben.** Für eine Einzelzahl `get_field` statt `get_dossier`. Nur so viele Sektionen
   holen, wie die Frage braucht.
-- **Not-found sauber behandeln.** Existiert eine ISIN/ein Feld nicht, sag das klar, statt zu raten.
+- **Not-found sauber behandeln.** Kommt `gefunden: false` zurück, übernimm einen der `vorschlaege`
+  exakt oder sag klar, dass die Firma bzw. das Feld nicht erfasst ist — nicht weiter raten.
+- **Plan-Hinweise sachlich weitergeben.** Antwortet ein Tool mit `verfuegbar: false`, ist das keine
+  Störung: Gib die `meldung` weiter (bei `grund: "kontingent"` mit `naechster_reset`), nutze die
+  genannte `alternative` und ruf das Tool nicht erneut auf.
 
 ## Beispiele
 

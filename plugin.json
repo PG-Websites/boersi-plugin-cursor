@@ -1,6 +1,6 @@
 {
   "name": "boersi",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Strukturierte Fakten zu Aktien, ETFs und weiteren Wertpapieren aus der Boersi-Datenbank — je Firma thematisch gegliedert. Reine Faktenauskunft, keine Anlageberatung: keine Empfehlungen, Kauf-/Verkaufsurteile oder Kursziele (§32 KWG).",
   "author": {
     "name": "Boersi"

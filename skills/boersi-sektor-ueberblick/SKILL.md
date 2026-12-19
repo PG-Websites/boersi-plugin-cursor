@@ -25,7 +25,7 @@ Kennzahlen. Der Überblick beschreibt **den erfassten Bestand**, nicht den Markt
    `Konsum zyklisch`, `Basiskonsumgueter`, `Industrie`). Liefert die Suche nichts, probiere eine
    naheliegende Schreibweise und sag dem Nutzer, welche Bezeichnung getroffen hat.
 2. **Landschaft holen.** `search_dossiers({ sektor })`, bei Bedarf zusätzlich `land` (ISO-2) oder
-   `min_vollstaendigkeit`. **Max. 25 Treffer pro Seite** (Plan `plus`: 10). Weitere Seiten nur per
+   `min_vollstaendigkeit`. **Max. 25 Treffer pro Seite** (Plan `plus`: 10, `free`: 5). Weitere Seiten nur per
    `cursor`, und nur so viele, wie die Frage wirklich braucht.
 3. **Landschaft beschreiben** — allein aus der Projektion, ohne Zusatz-Calls:
    - Anzahl der gefundenen Firmen (und ob weitere Seiten offen sind),

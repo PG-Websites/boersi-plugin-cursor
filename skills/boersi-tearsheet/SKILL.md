@@ -17,7 +17,7 @@ einer Seite, jeder Wert mit Stichtag. Grundlage ist **ein einziger** `get_dossie
 | `list_sections(isin)` | nur bei Zweifel, ob die Firma überhaupt erfasst ist |
 | `get_field(isin, field_path)` | **statt** des Tearsheets, wenn nur 1–3 Fakten gefragt sind |
 
-> **`get_dossier` ist kontingentiert** (Plan `plus`: 5 Dossiers/Monat, `free`: gar keins).
+> **`get_dossier` ist kontingentiert** (`free`: 3 Dossiers/Monat, nur Pflicht-Sektionen; `plus`: 5/Monat).
 > Rufe es für ein Tearsheet **genau einmal** auf und baue das Blatt vollständig aus dieser
 > einen Antwort. Nachladen einzelner Felder danach nur per `get_field`.
 

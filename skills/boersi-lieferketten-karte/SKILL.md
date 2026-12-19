@@ -30,7 +30,7 @@ ein Fehler.
 
 > `get_dossier` liefert **immer das ganze Dossier** — es gibt keinen Sektions-Parameter. Und es
 > ist kontingentiert (`plus`: 5/Monat). Reicht ein einzelnes Feld, nimm `get_field` — den
-> genauen Pfad vorher aus `list_sections`/`get_dossier` ermitteln, **nie raten**.
+> genauen Pfad vorher mit `list_sections(isin, section_id)` ermitteln, **nie raten**.
 
 ## Ablauf
 
